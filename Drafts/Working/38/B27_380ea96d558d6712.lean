@@ -1,0 +1,9 @@
+import Mathlib
+namespace Q484.N5Rect
+open Module
+
+theorem bench18_B27 {K V W : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V] [AddCommGroup W] [Module K W] (S : Submodule K V) (f : V →ₗ[K] W)
+    (h : S ≤ LinearMap.ker f) :
+    finrank K (LinearMap.range f) + finrank K S ≤ finrank K V := by
+
+end Q484.N5Rect

@@ -1,0 +1,53 @@
+import JPackSevenOffSequence
+import JPackSevenFlat
+open Q484.Main CategoryTheory AlgebraicGeometry Q484.Geometry Q484.Projection.ProjectiveChart Filter Topology
+open scoped CategoryTheory.MonObj
+namespace Q484.PackSeven
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2400000
+
+theorem n7_off_no_sequence (model : N7ReductionCorpetInput)
+    (p : ℕ) [Fact p.Prime] (L : Type) [NontriviallyNormedField L] [CharZero L]
+    [NormedAlgebra ℚ_[p] L] [CompleteSpace L] [IsAlgClosed L]
+    (dense : Dense {z : L | IsAlgebraic ℚ_[p] z})
+    (K : Type) [Field K] [Algebra K L] (M : IntermediateField ℚ_[p] L)
+    [FiniteDimensional ℚ_[p] M] [Algebra K M] [IsScalarTower K M L]
+    (π : n7_integer_ring M) (hirr : Irreducible π)
+    (A : AbelianVariety K) (I : Type) [Fintype I]
+    (f : A.variety.left ⟶ space I K) [IsClosedImmersion f]
+    (hf : f ≫ projection I K = A.variety.hom) (i j : I) :
+    let O := n7_integer_ring M
+    let S := {v : I → valuationSubring p L | ∃ (Q : A.pointsOver L)
+      (h : inChart (Q.toMul.left ≫ f) j),
+      ∀ k, (v k : L) = affineCoord (Q.toMul.left ≫ f) j h k}
+    let D := integralChartIdeal S
+    let c := ((Ideal.Quotient.mk D).comp MvPolynomial.C).comp (n7_integer_map M)
+    let x := fun t : I => Ideal.Quotient.mk D (MvPolynomial.X t)
+    let R := N7ChartRing c x
+    let z := Ideal.Quotient.mk (RingHom.ker (n7_chart_map c x)) (MvPolynomial.X i)
+    let J := JPGeoSatIdeal (algebraMap O R π) (Ideal.span (Set.range (fun _ : Unit => z)))
+    ∀ P : ℕ → N7OffChartPoint A L f i j,
+    let a := fun n => n7_off_coordinates (p := p) f i j (P n)
+    ∀ he : ∀ n, ∀ u ∈ D, MvPolynomial.aeval (a n) u = 0,
+    Tendsto (fun n => n7_reduction_sup
+      ((chartEval (a n) D (he n)).comp (n7_chart_inclusion c x)) J) atTop (𝓝 0) → False := by
+  intro O S D c x R z J P a he hlim
+  letI : IsDiscreteValuationRing (n7_integer_ring M) := n7_integer_dvr M
+  have hinj : Function.Injective (n7_integer_map M) := by
+    intro b d h
+    exact Subtype.ext (Subtype.ext (congrArg (fun v : valuationSubring p L => (v : L)) h))
+  have hfac : ∀ b : O, b ≠ 0 → ∃ u : Oˣ, ∃ n : ℕ, b = (u : O) * π ^ n := by
+    intro b hb
+    obtain ⟨n,u,hu⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hb hirr
+    exact ⟨u,n,hu⟩
+  have ht (n : ℕ) : ∃ k : ℕ, 0 < k ∧ k • (P n).val = 0 := (P n).property.1
+  have hj (n : ℕ) : inChart ((P n).val.toMul.left ≫ f) j := (P n).property.2.2.choose
+  have ha (n : ℕ) (k : I) : (a n k : L) = affineCoord ((P n).val.toMul.left ≫ f) j (hj n) k := rfl
+  have h := model p L dense K M π hirr A I f hf i j (n7_chart_flat (n7_integer_map M) hinj S)
+    (saturated_quotient_flat π (Ideal.span (Set.range (fun _ : Unit => z))) hfac)
+    (n7_generic_fiber (algebraMap O R π) (Ideal.span (Set.range (fun _ : Unit => z))))
+    (fun n => (P n).val) ht hj a ha he hlim
+  exact h.exists.elim (fun n hn => hn (P n).property.2.1)
+
+end Q484.PackSeven
+

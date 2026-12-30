@@ -1,0 +1,3 @@
+import N6FiniteMapDenseCover
+import N3GridVariableCompletion
+#print axioms Q484.N6FiniteMapDenseCover.coverBound

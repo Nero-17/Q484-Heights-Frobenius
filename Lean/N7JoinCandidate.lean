@@ -1,0 +1,14 @@
+import JMapSevenN7GraphActualEquiv
+import JMapSevenN7GraphFullEvaluation
+import JMapSevenN7GraphCoordinateBridgeIsolated
+import JMapSevenN7CrossClosedBall
+import N7TorsionCommonRadius
+import Q484Recovery038
+import Q484Recovery039
+#print axioms Q484.PackSeven.n7GraphActualEquiv
+#print axioms Q484.PackSeven.n7_graph_full_evaluation
+#print axioms Q484.PackSeven.n7GraphCoordinateBridge
+#print axioms Q484.PackSeven.n7_cross_closed_ball
+#print axioms Q484.AddChange.n7_torsion_common_radius
+#print axioms Q484.PackSeven.n7_recovery038_cross_uniform
+#print axioms Q484.PackSeven.n7_recovery039_uniform_radius

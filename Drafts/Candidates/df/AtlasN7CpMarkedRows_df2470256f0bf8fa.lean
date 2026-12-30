@@ -1,0 +1,88 @@
+import Q484.Main.TowerInput
+import Q484.Main.ReceivingSelection
+
+open CategoryTheory AlgebraicGeometry Q484.Geometry Q484.Division Q484.Readout Filter Q484.Projection.ProjectiveChart Q484.Stopping Q484.Scales
+open scoped CategoryTheory.MonObj Classical
+namespace Q484.Main
+set_option maxHeartbeats 5200000
+theorem atlasN7CpMarkedRows (p : ℕ) [Fact p.Prime] {K : Type} [Field K] [NumberField K]
+    [Algebra K ℂ_[p]] {A : AbelianVariety K} (E : VectorExtension A)
+    {I : Type} (f : A.variety.left ⟶ space I K)
+    {d k : ℕ} (exp : (Fin d → ℂ_[p]) → E.ambientPoints ℂ_[p])
+    {Ω : Type} [Field Ω] [Algebra K Ω]
+    (V : {i : I // Nonempty (f ⁻¹ᵁ U K i)} → E.total.left.Opens)
+    {S : {i : I // Nonempty (f ⁻¹ᵁ U K i)} → Type}
+    (X : ∀ i, S i → Γ(E.total.left,V i))
+    (l : E.points →+ (Fin d → ℂ_[p])) (P : E.points)
+    (H : {i : I // Nonempty (f ⁻¹ᵁ U K i)} → ℝ) (C : ℕ)
+    [Algebra K ℂ] [Algebra Ω ℂ] [IsScalarTower K Ω ℂ]
+    {T : Type} [AddCommGroup T] [Module ℂ T]
+    (period : (Fin d → ℂ) ≃ₗ[ℂ] T) (expC : T →+ fieldRows E.total ℂ) (u : T)
+    {τ : ℂ} {M : Matrix (Fin d) (Fin d) ℂ} {v : Fin d → ℂ}
+    {b size : ℕ} {j q : ℕ → ℕ}
+    (h : ∀ᶠ r in atTop, SelectedAt k τ M v p b size r (j r) (q r))
+    (allrows : ∀ (m : ℕ → ℕ) (hm : ∀ᶠ r in atTop, 0 < m r ^ k ∧ ¬ p ∣ m r)
+    (D : ℕ → IntermediateField K Ω)
+    (hfield : ∀ᶠ r in atTop, ∃ Q : fieldRows E.total Ω,
+        m r ^ k • Q = restrictPoints E.total (fieldPointArrow K Ω) P ∧
+        D r = levelField (m r ^ k) Q ∧
+        (D r).fixingSubgroup = divStabilizer K Ω (m r ^ k) Q)
+    (Q : ∀ r, fieldRows E.total (D r))
+    (label : ∀ r, (Fin d → ZMod (m r ^ k)) →+ fieldRows E.total (D r))
+    (data : ∀ᶠ r in atTop,
+        m r ^ k • towerPoints K (D r) Ω E.total (Q r) = restrictPoints E.total (fieldPointArrow K Ω) P ∧
+        Function.Injective (label r) ∧
+        ∀ y : fieldRows E.total (D r), m r ^ k • y = 0 → ∃ x, label r x = y),
+    ∀ᶠ r in atTop, ∀ i : {i : I // Nonempty (f ⁻¹ᵁ U K i)}, ∀ σ : D r →ₐ[K] ℂ_[p],
+    ∃ b : Fin d → ZMod (m r ^ k),
+      (∀ j : ℕ, Function.Bijective (fun x => x + j • b)) ∧
+      (∀ (j : ℕ) x, receivingPoints E σ (j • Q r + label r x) =
+        receivingPoints E σ (label r (x + j • b)) + exp (((j : ℂ_[p]) / ((m r ^ k : ℕ) : ℂ_[p])) • l P)) ∧
+      ∀ j : ℕ, ∃ bad : Finset (Fin d → ZMod (m r ^ k)),
+        bad.card * (m r ^ k)^2 ≤ 2*C * Nat.card (Fin d → ZMod (m r ^ k)) ∧
+        ∀ x ∉ bad, rowBound E (V i) (X i) (H i) (receivingPoints E σ (label r x)) ∧
+          rowBound E (V i) (X i) (H i) (receivingPoints E σ (label r (x + j • b))) ∧
+          rowBound E (V i) (X i) (H i) (receivingPoints E σ (j • Q r + label r x))) :
+    let F := fun r => stageSystem k τ M v size (level b size) (cutoff b) r (j r)
+    let primes := fun r => primeWindowSet (window b r (j r))
+    let m := fun r => sampledIndex (F r) (primes r) (q r)
+    ∀ (D : ℕ → IntermediateField K Ω)
+    (hfield : ∀ᶠ r in atTop, ∃ Q : fieldRows E.total Ω,
+        m r ^ k • Q = restrictPoints E.total (fieldPointArrow K Ω) P ∧
+        D r = levelField (m r ^ k) Q ∧
+        (D r).fixingSubgroup = divStabilizer K Ω (m r ^ k) Q)
+    (Q : ∀ r, fieldRows E.total (D r))
+    (label : ∀ r, (Fin d → ZMod (m r ^ k)) →+ fieldRows E.total (D r))
+    (point : ∀ᶠ r in atTop, towerPoints K Ω ℂ E.total (towerPoints K (D r) Ω E.total (Q r)) =
+      expC (((m r ^ k : ℕ) : ℂ)⁻¹ • u))
+    (labels : ∀ᶠ r in atTop, ∀ x, towerPoints K Ω ℂ E.total
+      (towerPoints K (D r) Ω E.total (label r x)) =
+      periodValue (expC.comp period.toLinearMap.toAddMonoidHom) (m r ^ k) x)
+    (data : ∀ᶠ r in atTop,
+        m r ^ k • towerPoints K (D r) Ω E.total (Q r) = restrictPoints E.total (fieldPointArrow K Ω) P ∧
+        Function.Injective (label r) ∧
+        ∀ y : fieldRows E.total (D r), m r ^ k • y = 0 → ∃ x, label r x = y),
+    (∀ᶠ r in atTop, towerPoints K Ω ℂ E.total (towerPoints K (D r) Ω E.total (Q r)) =
+      expC (((m r ^ k : ℕ) : ℂ)⁻¹ • u)) ∧
+    (∀ᶠ r in atTop, ∀ x, towerPoints K Ω ℂ E.total
+      (towerPoints K (D r) Ω E.total (label r x)) =
+      periodValue (expC.comp period.toLinearMap.toAddMonoidHom) (m r ^ k) x) ∧
+    (∀ᶠ r in atTop,
+        m r ^ k • towerPoints K (D r) Ω E.total (Q r) = restrictPoints E.total (fieldPointArrow K Ω) P ∧
+        Function.Injective (label r) ∧
+        ∀ y : fieldRows E.total (D r), m r ^ k • y = 0 → ∃ x, label r x = y) ∧
+    ∀ᶠ r in atTop, ∀ i : {i : I // Nonempty (f ⁻¹ᵁ U K i)}, ∀ σ : D r →ₐ[K] ℂ_[p],
+    ∃ b : Fin d → ZMod (m r ^ k),
+      (∀ j : ℕ, Function.Bijective (fun x => x + j • b)) ∧
+      (∀ (j : ℕ) x, receivingPoints E σ (j • Q r + label r x) =
+        receivingPoints E σ (label r (x + j • b)) + exp (((j : ℂ_[p]) / ((m r ^ k : ℕ) : ℂ_[p])) • l P)) ∧
+      ∀ j : ℕ, ∃ bad : Finset (Fin d → ZMod (m r ^ k)),
+        bad.card * (m r ^ k)^2 ≤ 2*C * Nat.card (Fin d → ZMod (m r ^ k)) ∧
+        ∀ x ∉ bad, rowBound E (V i) (X i) (H i) (receivingPoints E σ (label r x)) ∧
+          rowBound E (V i) (X i) (H i) (receivingPoints E σ (label r (x + j • b))) ∧
+          rowBound E (V i) (X i) (H i) (receivingPoints E σ (j • Q r + label r x)) := by
+  intro F primes m D hfield Q label point labels data
+  exact ⟨point, labels, data, allrows m (selected_bounds h) D hfield Q label data⟩
+
+#print axioms atlasN7CpMarkedRows
+end Q484.Main

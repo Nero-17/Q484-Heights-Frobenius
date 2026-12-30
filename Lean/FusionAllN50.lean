@@ -1,0 +1,1 @@
+import FusionAll`nimport FusionN50Increment`n#print axioms Q484.Main.n7_common_gauss_radius`n#print axioms Q484.Spectral.n50_transport`n#print axioms Q484.Spectral.n50_flux`n#print axioms Q484.Spectral.n50_count`n

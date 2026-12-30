@@ -1,0 +1,1 @@
+import LiteTmp.N5RectAudit\nimport Q484.JointCrystal.ManyPairWideInstalled\nimport Q484.SingleCrystal.ChainInstalled\nimport Q484.HeightFull.ActualBostKernelInstalled\nimport Q484.ChartPhysical.Installed\n#print axioms N5RectAudit\n#print axioms ManyPairWideInstalled\n#print axioms ChainInstalled\n#print axioms ActualBostKernelInstalled\n

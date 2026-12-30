@@ -1,0 +1,146 @@
+import RankDigitalRegisterFloor33
+import Q484.SingleCrystal.ModelPhysical
+
+namespace Q484.SingleCrystal
+open Q484.ExtensionsFull Q484.Quant
+open Q484.General
+open Q484.Local Q484.Upper Q484.Compression Q484.Criterion Q484.Tensor Q484.Spectral
+open Q484.Smooth Q484.Readout Matrix MvPolynomial NumberField
+open Q484.HeightGrid Q484.MovingCompare Real
+open scoped Classical
+set_option maxHeartbeats 7500000
+set_option maxRecDepth 12000
+set_option synthInstance.maxSize 8192
+
+theorem digitalPhysical34 {F X W Ξ : Type} [Field F] [NumberField F] [Fintype X] [DecidableEq X]
+    (places : Finset (Ideal (𝓞 F)))
+    (letters : Ideal (𝓞 F) → Ξ → Matrix X X (MvPolynomial W F))
+    (k d : ℕ) (coeffMass : ℝ)
+    (hfamily : ∀ v ∈ places, ∀ (L₀ : List Ξ), L₀.length ≤ k * (3 * 2^k) → ∀ i j,
+      let p := (L₀.map (letters v)).prod i j
+      p.totalDegree ≤ d ∧ ∀ τ : F →ₐ[ℚ] ℂ, ∑ e ∈ p.support, ‖τ (p.coeff e)‖ ≤ coeffMass) :
+    ∀ {L Core A Rep : Type} [Field L] [NumberField L] [Algebra L F] [Algebra L ℂ] [FiniteDimensional L F]
+    [Fintype Core] [DecidableEq Core] [Fintype A] [DecidableEq A] [Fintype Rep] [DecidableEq Rep]
+    {H m N s r bits U₀ M T m₂ size : ℕ}
+    (imag : L) (himag : imag ^ 2 = -1)
+    (G : Ideal (𝓞 F))
+    (encode : Fin (m*s) × Bool → ((Fin k → ℤ) ⊕ Finset (Fin k)) → Ξ)
+    (U r₁ : ℕ) (x bound B₁ b₁ α B : ℝ)
+    (out : Matrix (sliceEndpoint H m N s) X F) (input : Matrix X (sliceEndpoint H m N s) F)
+    (w : Fin (m*s) × Bool → ℕ → F) (c : Fin (m*s) × Bool → Matrix X X F)
+    (digitsOf : Fin (m*s) × Bool → ℤ → List Ξ)
+    (u : Fin (m*s) × Bool → ℕ → ℤ)
+    (fiber : ∀ v ∈ places, ∀ (node : W → Fin size) (φ : F →ₐ[L] ℂ),
+      OrbitFiber (m₂ := m₂) (fun l => (letters v l).map (eval (fun i => ((node i).val : F))))
+        φ.toRingHom encode Core A Rep U r₁ x bound B₁ b₁ α)
+    (hB : 1 ≤ B) (hα : 0 ≤ α) (hb₁ : b₁ + α ≤ B) (hk : 0 < k)
+    (hu : ∀ t j, j ∈ waveIndices x → |u t j| ≤ (2 : ℤ)^(waveBit t) * ⌊x^3/2⌋₊)
+    (hmem : ∀ t z, ∀ q ∈ digitsOf t z, ∃ l, boundedLetter m₂ l ∧ encode t l = q)
+    (hrep : ∀ t z, |z| ≤ (2 : ℤ)^(waveBit t) * ⌊x^3/2⌋₊ →
+      ∃ d : Fin k → ℤ, digitsOf t z = (digitLetters m₂ d).map (encode t))
+    (height : WholeHeight bits U₀ M T r w c out input)
+    (hrank : ∀ t (τ : F →+* ℂ), ((c t).map τ).rank ≤ r)
+    (hcost : r ≤ r₁)
+    (entryBound cap err scaleBound : ℝ) (digits : ℕ)
+    (herr : 0 ≤ err) (hb : 0 ≤ bound) (hB₁ : 0 ≤ B₁) (hs : 0 ≤ scaleBound)
+    (hmass : 0 ≤ coeffMass)
+    (hentry : cap + 2 / (2 : ℝ)^digits ≤ entryBound) (hdigits : cap ≤ 2^digits),
+    let P := fun v t z => ((digitsOf t z).map (letters v)).prod
+    let poly := fun v t => (∑ j ∈ waveIndices x, (C (w t j) : MvPolynomial W F) • P v t (u t j)) + (c t).map C
+    let term := fun v => sliceMatrix (poly v) word (out.map C) (input.map C)
+    let opBound := coeffMass * (max 1 (size : ℝ)) ^ d
+    let dim := Fintype.card X
+    let δ := ((waveIndices x).card : ℝ) * ((1 + 2 / (2 : ℝ)^bits) *
+      (((k * (3 * 2^k) : ℕ) : ℝ) * (dim * B)^(k * (3 * 2^k)) * α))
+    let R := (((waveIndices x).card : ℝ) * ((1 + 2 / (2 : ℝ)^bits) * opBound) +
+      (r : ℝ) * (1 + 2 / (2 : ℝ)^bits) * (2^(2*U₀+2*M+T+1) + 2 / (2 : ℝ)^bits) + δ) +
+      scaleBound * (2^M + 2 / (2 : ℝ)^bits) + (2^M + 2 / (2 : ℝ)^bits)
+    let coreBound := ((waveIndices x).card : ℝ) * ((1 + 2 / (2 : ℝ)^bits) *
+      ((Fintype.card Core:ℝ) * B₁)^(k * (3 * 2^k)))
+    ((dim : ℝ) * bound + 1)^2 * R + coreBound ≤ cap →
+    (dim : ℝ) * R * ((dim : ℝ)^(m*s) * ((m*s+1 : ℕ) : ℝ) * R^(m*s)) * δ ≤ err →
+    ∀ a ∈ G, a ≠ 0 → (∀ τ : F →ₐ[ℚ] ℂ, ‖τ (algebraMap (𝓞 F) F a)‖ ≤ scaleBound) →
+    let sample := fun v (node : W → Fin size) => algebraMap (𝓞 F) F a • (term v).map (eval (fun i => ((node i).val : F)))
+
+    ∀ [Fintype W] [DecidableEq W] [DecidablePred (pairedProlongation (F := F) L)]
+      {Space Λ : Type} [NormedAddCommGroup Space] [NormedSpace ℂ Space]
+      (sub : Submodule ℂ Space) (Φ : Space →L[ℂ] ℂ) (Z : Λ → Space) (precision power : ℕ)
+      {Γ : Type*} (planar : PlanarInput Γ) (hspos : 0 < m*s) (hu40 : 40 ≤ (U:ℝ))
+      (hsU : ((m*s : ℕ):ℝ) ≤ U) (hwidth : 0 < Fintype.card (sliceData H m N s))
+      (pack : Packing (m*s) (Fintype.card (sliceData H m N s)) U (Fintype.card A)
+        (Fintype.card Rep) (Fintype.card Core) ⌊(Fintype.card A:ℝ)*Fintype.card Rep*Fintype.card Core*((U:ℝ)^500)⁻¹⌋₊)
+      (hC : 1 ≤ cap) (scale radius β γ : ℝ) (hentryOne : 1 ≤ entryBound)
+      (hw : (2 : ℝ)^(scale * radius^(β + γ + 2)) + 2 / (2 : ℝ)^digits ≤ entryBound)
+      (hw' : (2 : ℝ)^(scale * radius^(β + γ + 2)) ≤ 2^digits),
+    ∃ Y : Ideal (𝓞 F) → (W → Fin size) → (F →ₐ[ℚ] ℂ) →
+      ((sliceWords m s × sliceEndpoint H m N s) × sliceEndpoint H m N s → ℂ),
+    (∀ v i τ a b, entryRead a b (Y v i (conjEmbedding τ)) = star (entryRead a b (Y v i τ))) ∧
+    (∀ j : {v // v ∈ places} × (W → Fin size) × (F →ₐ[L] ℂ),
+      RegisterModel Core Rep H m N s (Fintype.card A) digits ⌊(Fintype.card A:ℝ)*Fintype.card Rep*Fintype.card Core*((U:ℝ)^500)⁻¹⌋₊ entryBound cap 0
+        (fun a b => entryRead a b (Y j.1.val j.2.1 (j.2.2.restrictScalars ℚ)))) ∧
+    (∀ v ∈ places, ∀ i τ, pairedProlongation L τ →
+      ‖(fun ab => τ (sample v i ab.1 ab.2)) - Y v i τ‖ ≤ err) ∧
+    (let family := planar.stations hs hu hsU
+    let G := imageSystem family.chain (Fintype.card (sliceData H m N s)) power
+    let diam := family.scale
+    ∃ c aux : ℝ, 0 ≤ c ∧ 0 ≤ aux ∧
+    c + aux ≤ ((m*s:ℕ):ℝ) + log (Fintype.card (sliceData H m N s))/log 2 + ((U:ℝ)^100)⁻¹ ∧
+    1 ≤ ((m*s:ℕ):ℝ) - 2*aux ∧
+    let base := (power:ℝ) * ∑ i : Fin ((m*s)+1), edgeExpense (m*s) (stationAbscissa (m*s) (U:ℝ)) (U:ℝ) c aux i.val
+    let degree := 1 + power * (2 + 2*(m*s))
+    let mass := (Fintype.card (↥places × (W → Fin size) × (F →ₐ[L] ℂ)) : ℝ) * (Fintype.card (StationPath (m*s) (Fin (Fintype.card A) × (Rep × Core)) ((Fin (Fintype.card A) × (Rep × Core)) ⊕ Fin ⌊(Fintype.card A:ℝ)*Fintype.card Rep*Fintype.card Core*((U:ℝ)^500)⁻¹⌋₊)) : ℝ)^power
+    ∀ lift : (Ideal (𝓞 F)) → (W → Fin size) → F,
+      (∀ v ∈ places, ∀ i,
+      ∀ τ ∈ Finset.univ.filter (pairedProlongation (F := F) L),
+        ‖τ (lift v i)‖ ≤ (2 : ℝ)^(scale * radius^(β + γ + 2))) →
+    ∃ (digitsRe digitsIm : (↥places × (W → Fin size) × (F →ₐ[L] ℂ)) ⊕ EntryLabels Unit digits entryBound → Fin (2*digits+1) → ℤ)
+      (w : (↥places × (W → Fin size) × (F →ₐ[L] ℂ)) → MvPolynomial ((↥places × (W → Fin size) × (F →ₐ[L] ℂ)) ⊕ EntryLabels Unit digits entryBound) ℤ)
+      (d : (↥places × (W → Fin size) × (F →ₐ[L] ℂ)) → SliceSlot H m N s → MvPolynomial ((↥places × (W → Fin size) × (F →ₐ[L] ℂ)) ⊕ EntryLabels Unit digits entryBound) ℤ),
+      ∃ p : PairedIndex digits degree (↥places × (W → Fin size) × (F →ₐ[L] ℂ)) → SliceSlot H m N s → Polynomial ℂ, ∃ e : PairedIndex digits degree (↥places × (W → Fin size) × (F →ₐ[L] ℂ)) → ℕ,
+    ∃ pos : ChainEntries (m*s) (Fintype.card (sliceData H m N s)) power → Fin power → SliceSlot H m N s,
+    (∀ x, (networkPower power w d x).totalDegree ≤ degree) ∧
+    (∀ k i, (p k i).natDegree ≤ e k) ∧
+    (∀ k : Fin (2*digits*degree+1) × (↥places × (W → Fin size) × (F →ₐ[L] ℂ)), ∀ j, (p (.inl k) j).eval 0 =
+      radixEval digits (fun i => gaussianDigit digits (digitsRe i) (digitsIm i)) (radixNode k.1) (d k.2 j)) ∧
+    (∀ k : Fin (2*digits*degree+1) × (↥places × (W → Fin size) × (F →ₐ[L] ℂ)), ∀ j, (p (.inr k) j).eval 0 =
+      star (radixEval digits (fun i => gaussianDigit digits (digitsRe i) (digitsIm i)) (radixNode k.1) (d k.2 j))) ∧
+    (sub ⊓ LinearMap.ker Φ.toLinearMap < sub →
+      ∀ y : Λ → Space, (∀ i, y i ∈ sub) → (∀ i, Φ (y i) = 0) →
+      (∀ i, ‖Z i - y i‖ ≤ ((2:ℝ)^(precision^4))⁻¹) →
+      ∀ b k, ∀ z : ℂ, z ≠ 0 →
+      diam * (log (systemValue G (Fintype.card (sliceData H m N s)) power b (fun j => ∏ i, (p k (pos ((groupLegs (m*s) (Fintype.card (sliceData H m N s)) power).symm j) i)).eval z)) /
+        log 2) ≤ base) ∧
+    (∀ j : StationStreams (m*s) (Fintype.card (sliceData H m N s)) power,
+      let Q := shiftedNetwork (networkPower power w d
+        (pos (streamEntries _ _ _ j))) degree digits
+        (fun i => gaussianDigit digits (digitsRe i) (digitsIm i))
+      (∑ i ∈ Q.support, ‖Q.coeff i‖) ≤ mass * (2 * (2 * (digits : ℝ) + 1))^degree) ∧
+    ‖(∑ v ∈ places, ∑ i : W → Fin size,
+      ∑ τ ∈ Finset.univ.filter (pairedProlongation (F := F) L),
+        τ (lift v i) • sampleTensorFrob (stationRead (entryRead (I := sliceWords m s × sliceEndpoint H m N s) (J := sliceEndpoint H m N s))) power (Y v i τ)) -
+      traceVector (fun j =>
+        let w := radixEval digits (fun i => gaussianDigit digits (digitsRe i) (digitsIm i)) 2
+          (networkPower power w d (pos (streamEntries _ _ _ j)))
+        (w + star w).re)‖ ≤
+      Real.sqrt (Fintype.card (StationStreams (m*s) (Fintype.card (sliceData H m N s)) power)) *
+        (2 * (mass * ((degree : ℝ) * (2 / (2 : ℝ)^digits) * entryBound^degree)))) := by
+  intro L Core A Rep _ _ _ _ _ _ _ _ _ _ _ H m N s r bits U₀ M T m₂ size imag himag G encode U r₁ x bound B₁ b₁ α B
+    out input w c digitsOf u fiber hB hα hb₁ hk hu hmem hrep height hrank hcost
+    entryBound cap err scaleBound digits herr hb hB₁ hs hmass hentry hdigits
+    P poly term opBound dim δ R coreBound hbudget htol a ha hne hscale sample
+  intro _ _ _ Space Λ _ _ sub Φ Z precision power Γ planar hspos hu40 hsU hwidth pack hC scale radius β γ hentryOne hw hw'
+  obtain ⟨Y, hconj, hreg, herrY⟩ :=
+    digitalPairedRegisterFloor33 places letters k d coeffMass hfamily
+      (L := L) (Core := Core) (A := A) (Rep := Rep) (size := size)
+      imag himag G encode U r₁ x bound B₁ b₁ α B out input w c digitsOf u
+      fiber hB hα hb₁ hk hu hmem hrep height hrank hcost
+      entryBound cap err scaleBound digits
+      herr hb hB₁ hs hmass hentry hdigits hbudget htol a ha hne hscale
+  refine ⟨Y, hconj, hreg, herrY, ?_⟩
+  exact physical_model_register (t := power) (I := Rep) (J := Core)
+    (H := H) (m := m) (N := N) (s := s) (n := size) (ι := W)
+    imag himag places entryRead Y (fun v _ i φ a b => hconj v i (φ.restrictScalars ℚ) a b)
+    digits entryBound scale radius β γ hentryOne hw hw' sub Φ Z precision
+    planar hspos hu40 hsU hwidth pack cap hC hentry hdigits hreg
+
+end Q484.SingleCrystal

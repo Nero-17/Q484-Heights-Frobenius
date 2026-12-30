@@ -1,0 +1,5 @@
+import N7TorsionCommonRadius
+import N7CommonGaussRadius
+import N6FiniteMapDenseCover
+#print axioms Q484.Main.n7_torsion_aux_gauss_radius
+#print axioms Q484.Main.n7_common_gauss_radius

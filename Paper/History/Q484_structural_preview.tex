@@ -1,0 +1,560 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\itshape Abelian logarithms at every finite place}
+\fancyhead[R]{\small Q484}\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\A}{A^\natural}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rd}{\operatorname{rd}}
+\newcommand{\size}{\operatorname{size}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\id}{\mathrm{id}}
+\allowdisplaybreaks
+\title{\textbf{Algebraic independence of abelian logarithms\\at every finite place}}
+\author{Research manuscript \enspace $\cdot$ \enspace Q484}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an algebraic point generating a Zariski dense subgroup of an abelian variety, we prove algebraic independence of the coordinates of its $p$-adic logarithm, even on the universal vector extension. We deduce Waldschmidt's dimension formula for every subgroup of the rational points of a $\Q$-simple abelian variety. We use the division-grid tensor estimates of Fan and Wan. Torsion separation permits the original variety to serve as the centre at an arbitrary finite place. Simultaneous selection of approximate rational subspaces at the complex embeddings, followed by Kummer translations, replaces the calculation of the dimension of a Mumford--Tate orbit.
+\end{abstract}
+
+\section{Statements and the main idea}
+
+Fix an embedding $\overline{\Q}\hookrightarrow\C_p$. All algebraic data may be placed in a number field inside this algebraic closure. Tangent coordinates refer to bases over $\overline{\Q}$.
+\begin{theorem}\label{main}
+Let $A$ be an abelian variety of positive dimension $g$ over a number field. Suppose $P\in A(\overline{\Q})$ generates a Zariski dense cyclic subgroup. For every algebraic lift $P^\natural$ to the universal vector extension $\A$, the $2g$ coordinates of $\log_{\A}P^\natural$ are algebraically independent over $\overline{\Q}$. In particular the $g$ coordinates of $\log_A P$ are algebraically independent over $\overline{\Q}$. This holds for every prime and embedding.
+\end{theorem}
+The last assertion follows by taking a basis adapted to the surjective differential. An invertible algebraic coordinate change preserves algebraic independence. Dimension zero gives the empty independent family.
+
+\begin{corollary}[Waldschmidt, Conjecture 1 of \cite{W}]\label{rank}
+If $A/\Q$ is simple over $\Q$ and $\Gamma\subset A(\Q)$ is a subgroup, then for every prime $p$,
+\[
+ \dim_{\Q_p}\overline{\Gamma}^{\,p}
+ =\dim_{\Q_p}\langle\log_A\Gamma\rangle_{\Q_p}
+ =\min\{\dim A,\rank_{\Z}\Gamma\}.
+\]
+The first dimension is the analytic dimension of the closure in $A(\Q_p)$.
+\end{corollary}
+
+Fan and Wan \cite[Thm.~B, Prop.~18.1]{FW} treat marked logarithms on their auxiliary variety in a theorem on cyclotomic heights, under good ordinary reduction and connected Mumford--Tate hypotheses. We use their general tensor construction and compression results. We retain a full matrix of unmarked factors. A hypothetical relation $f$ on the logarithm gives the homogeneous equation
+\[
+           (\det S)^{\deg f} f(-S^{-1}v)=0.
+\]
+It is preserved under simultaneous left multiplication of $v,S$. We only have to cut one dimension from a space at each complex embedding. The spaces can vary with the level. Choosing the largest of their dimensions as the index threshold lets us use a single rational equation, without identifying any of the period varieties.
+
+\section{The grids and the tensor comparison}\label{comparison}
+
+Write $n=2g$. Over a number field $F$ containing $i=\sqrt{-1}$ fix the variety, the lift, coordinates and all affine charts used below. We may enlarge $F$ finitely before choosing levels. Write $v_0$ for the specified place above $p$. An algebraic lift exists since the kernel of $\A\to A$ is a vector group. Every lift has a multiple in any prescribed sufficiently small exponential neighbourhood over $F_{v_0}$. Indeed $A(F_{v_0})$ is compact, so a multiple downstairs enters a small exponential subgroup. Lift its logarithm by a linear splitting and exponentiate. The difference upstairs belongs to the vector kernel. Powers of $p$ contract both this difference and the chosen local logarithm. This defines the logarithm by division by the multiple, independently of the choice by the local group law.
+
+After fixing the charts, replace the lift by such a multiple $R$, and put $l=\log_{\A}R$. We may require $l$ to be arbitrarily small. The projection of $R$ still generates a dense cyclic subgroup, since multiplication by a nonzero integer is surjective. The conclusion scales back by an integer. With $d=1+n+n^2$ use coordinates
+\[
+           (x,v,S)\in F\oplus F^n\oplus\operatorname{Mat}_n(F),\qquad e=(1,0,I_n).
+\]
+The first variable is additive, the second is the tangent of a marked copy of $\A$, and the columns of $S$ are tangents of $n$ further copies. At level $N$ the rows are
+\begin{equation}\label{grid}
+  x=j/N,\quad 0\le j<N,\qquad [N]Y=[j]R,\qquad T_*\in\A[N]^n .
+\end{equation}
+Vector lifts with a specified $N$-multiple are unique. The splitting field $K_N$ obtained by adjoining $A[N]$, the $N$-division points of the projection of $R$, and $\mu_N$ is Galois over $F$ and contains all row entries. Its degree and root discriminant are $N^{O(1)}$. Indeed the Galois action is affine on a torsor of rank $n$ over $\Z/N$, with an additional cyclotomic character. Away from a fixed finite set and the primes dividing $N$ the division schemes are finite étale. At a place over $w$ of $F$ with ramification index $e_w$, the different exponent is at most $e_w-1+e_w\operatorname{ord}_w(e_w)$ by the Eisenstein derivative bound. Using $e_w\mid[K_N:F]$ gives
+\[
+ \rd(K_N)\le\rd(F)[K_N:F]\prod_{q\mid N\ {\rm or}\ q\ {\rm exceptional}}q
+\]
+as in \cite[Lemma 5.1]{FW}. This allows ramification at $p$.
+
+For each embedding $\sigma:F\hookrightarrow\C$ fix a common integral period basis on the copies of $(\A)^\sigma$ and a complex logarithm $b_\sigma$ of $R^\sigma$. Write $\Omega_\sigma$ for the period matrix in the algebraic tangent basis. It is invertible by Betti--de Rham comparison for the universal vector extension \cite[eq.~(5.17)]{Bost}. The exponential has these periods since the vector fibre is simply connected. The original comparison matrix sends label increments to tangent increments by
+\[
+  C_\sigma(x,v,S)=(x,xb_\sigma+\Omega_\sigma v,\Omega_\sigma S).
+\]
+Thus labels in $N^{-1}\Z^d/\Z^d$, using the specified representative of $x$, give precisely \eqref{grid}. Put $\tau=2\pi i$, $U_\sigma=\tau\Omega_\sigma^{-1}$ and
+\[
+ w_\sigma=\tau C_\sigma^{-1}e=(\tau,-U_\sigma b_\sigma,U_\sigma),
+ \qquad D_\sigma(x,v,S)=(\tau x,U_\sigma v,U_\sigma S).
+\]
+A choice of extension of $\sigma$ to $K_N$ identifies the algebraic rows with these labels. Changing the division point for $j=1$ adds $j$ times a torsion label in the marked component. All changes are linear modulo $N$.
+
+\subsection{Precise comparison input}
+We give the version needed here and its derivation from the two tensor propositions of \cite{FW}. In estimates logarithms are binary. Fix $k\ge2$, let $V=\Z^d$, $L=V^{\otimes k}$, $b=d^k$ and $a=1/(100bk)$. Take $m\to\infty$ prime to $p$, and use
+\[
+ N=m^k,\quad X=\log m,\quad U=\lceil X^{10k}\rceil,\quad
+ R_s=2^{(\log X)^2},\quad J=\lceil mR_s^{40}\rceil,\quad
+ \mathcal P=mD^{2a},
+\]
+where $\log R_s=o(\log D)$ and $\log D=o(\log m)$, $D>1$. Thus $U^c=o(R_s)$, $R_s^c=o(D)$ for each fixed $c$. The rank fraction of an operator is its rank divided by the dimension of its register. The joint size of entries is the maximum archimedean $\log^+$ norm plus the weighted sum of finite $\log^+$ norms, using the maximum of all entries at each place, $|p|_v=p^{-1}$ above $p$, and weights $[K_v:\Q_{v|\Q}]/[K:\Q]$.
+
+For a subgroup $S_0\subset L/NL$ of index $m$ and $h\in L_\C$, call the pair conditioned when the matrix
+\[
+ \left(\exp(\tau f(\lambda)/N)\frac{f(h)^i}{i!}\right)_{
+ (\lambda,i)\in S_0\times\{0,\ldots,m-1\},\ f\in[0,N)^b\cap\Z^b}
+\]
+is invertible and both it and its inverse have log norms $O(m\log m)$. Here the frequencies are in the dual tensor basis. For rational $W\subset L_\Q$ let $B(W)$ be the least maximum sup norm of a basis of $W\cap L$, let $W_N$ be its reduction, and put
+\[
+ d_W(S_0)=[L/NL:S_0+W_N].
+\]
+The four compression conditions on $W$ for a direction $h'$ and a relabelled subgroup $S'$ are
+\begin{equation}\label{test}
+ \dim W>0,\qquad \log B(W)=o(\log D),\qquad
+ \dist(h',W_\C)\le 2^{-m^4},\qquad d_W(S')\ge D .
+\end{equation}
+
+
+On a row use the polynomial jet in $d$ variables $\xi$ of total degree $<J$, with the monomial basis. At labels $\theta$ and for a comparison matrix $C$, a character shift of frequency $r$ multiplies by the truncated jet of
+$\exp(\tau r(\theta+C^{-1}\xi))$. We use two estimates.
+\begin{itemize}
+\item At the distinguished embedding there must be algebraic shifts over $K_N$ for all integral $\|r\|_\infty\le m$, of joint size and local log norms above $v_0$ at most $mR_s^{O(1)}$. Their errors are sums of operators of norm $\le 2^{-mR_s^T}$ and rank fraction $O(R_s^{-30})$, for any prescribed large fixed $T$.
+\item For compression, after a common linear change of labels, the shifts must have the localization of \cite[Lemma 4.2]{FW} with one matrix $C$ whose norm and inverse norm are $m^{O(1)}$. Explicitly, up to an operator error $\le 2^{-\mathcal P R_s^{T'}}$ in the original basis for any fixed $T'>0$, they are block diagonal in common character frequency boxes of side $\mathcal P R_s^{O(1)}$, plus rank fraction $O(R_s^{-30})$. Both parts have log norms $\mathcal P R_s^{O(1)}$ in the character jet basis. The shifts and samples are fixed before choosing $T'$. The full operator bounds are independent of $T'$. The large exponents in the tube and box margins can be chosen to give the stated rank fraction.
+\end{itemize}
+Each shift acts on one jet register. The second estimate is needed for original shifts conjugated over the distinguished copy of $F$ and for every complex embedding of the polynomial samples described below.
+
+\begin{proposition}[Comparison with moving spaces]\label{crit}
+Fix the distinguished embedding $\sigma$ with a prolongation to $K_N$ at each level. Suppose the pair $(S_0,w_\sigma^{\otimes k})$ is conditioned and the two original shift estimates hold with matrix $C_\sigma$ after Galois relabelling.
+\begin{enumerate}
+\item For any common rational $W$ satisfying the first three tests in \eqref{test} with $h'=w_\sigma^{\otimes k}$, fewer than $D^{-a}[K_N:\Q]$ automorphisms $\gamma\in\Gal(K_N/F)$ other than the identity have $d_W(\gamma^{\otimes k}S_0)\ge D$, eventually. Here $\gamma$ acts through its row labels.
+\item At each $v\mid v_0$ suppose the shifts have polynomial replacements over $K_N$ in a fixed number of variables with degrees and joint coefficient sizes $\mathcal P R_s^{O(1)}$. At a fixed parameter $\Gamma_p$ in $F_{v_0}$ they agree with the shifts to $2^{-30\mathcal P}$ entrywise. At polynomial-size integer nodes on a sufficiently large Cartesian interpolation grid the replacements have joint size $\mathcal P R_s^{O(1)}$ and satisfy the second shift estimate with matrices $M_{\rho,j}$ at every complex embedding $\rho$ and node $j$.
+Then there is no fixed polynomial tensor $H$ over $F$ with $H(\Gamma_p)=e^{\otimes k}$ for which
+\begin{equation}\label{sampledir}
+             (\tau M_{\rho,j}^{-1})^{\otimes k}\rho(H(j))
+\end{equation}
+satisfies \eqref{test} as $h'$ for the relabelled subgroup, uniformly in all samples. The testing spaces may depend on the level and the embedding.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We detail the deduction since a fixed list of spaces with exact containment in \cite[Prop.~3.7]{FW} would be insufficient. Use \cite[Prop.~3.4(1), pp.~11--14]{FW} with differential tensor $e^{\otimes k}$. The conditioned matrix is exactly its character matrix. The construction gives a tensor over $K_N$ of joint size $mR_s^{O(1)}$ with relative Frobenius error at most $2^{-U^{400}}$ from the identity target of \cite[\S 3.1]{FW}. In its chain the station corrections and endpoints are fixed after this construction. In the character coupling, each full selection contracts one derivative from each of $k$ jets against the differential tensor. Proper selections use the full auxiliary variables. The finite Fourier factors are separate. If a relabelling is $g_0$ and roots of unity change by the unit $\kappa$, the label on a selection of length $r$ changes by $\kappa^{1-r}g_0^{\otimes r}$, by applying the character transformation $\nu\mapsto\kappa\nu g_0^{-1}$ in each slot. Thus the full subgroup becomes $g_0^{\otimes k}S_0$.
+
+By \cite[Prop.~3.4(2), eq.~(3.4)]{FW}, localization and \eqref{test} give compressed models of absolute Frobenius error $\le 2^{-\mathcal P R_s^{T'}}$ for every prescribed fixed $T'$. This proposition permits a general differential tensor of polynomial norm. Its lattice estimate uses $B(W)=D^{o(1)}$ and perturbation of the direction by at most $2^{-m^4}$, uniformly. For instance, for $w=\dim W$, the side multiplier $\lfloor D^{1/(2w)}\rfloor$ in the repeated boxes gives boundary and padding cost
+\[
+ O\big(D^{2ak+o(1)-1/(2w)}+D^{-1/2}\big)=O(D^{-1/(3w)}).
+\]
+Here $w\le b$ and $2ak=1/(50b)$. These estimates apply to the varying spaces in the statement. For the first assertion apply this at each indicated conjugate. The presence of $i$ in $F$ separates the complex places, whose total weight would be at least $D^{-a}$. This contradicts \cite[Prop.~3.3(1)]{FW}.
+
+For the second assertion retain endpoints, scalar weights, finite factors and station corrections. Substitute the polynomial shifts and $H$ in the full differential contractions. At the true value the differential contractions are unchanged. The local log norms of the evaluated shifts are $mR_s^{O(1)}$ by the ultrametric inequality, even when their separate coefficients are larger. The other fixed factors have this local bound by the construction on pp.~12--14 of \cite{FW}. The differential exponential truncates at $\lceil m R_s^{20}\rceil+\lceil X^3\rceil^k m$. Its fixed-denominator polynomial inputs at integer nodes therefore cost $mR_s^{O(1)}$ bits including the factorials. The products, also after the $U^{100}$-th tensor power, have $O_k(U^{101})$ factors per path. Telescoping costs $o(\mathcal P)$ bits at the true value. Consequently the powered polynomial tensor there has entrywise error at most $2^{-\mathcal P}$ from the original powered tensor. Its degree is $\mathcal P R_s^{O(1)}=m^{1+o(1)}$.
+
+Interpolate \emph{after} powering. This expresses the evaluated polynomial exactly as a linear combination of $m^{O(1)}$ powers of samples with arbitrary local scalar coefficients. The unpowered samples have joint size $\mathcal P R_s^{O(1)}$ by the same product bounds, with path counts costing only $U^{O(1)}$ bits. For every complex image of each sample the direction is \eqref{sampledir}, so the preceding compression assertion applies. The places above $v_0$ have total weight $[F_{v_0}:\Q_p]/[F:\Q]>0$. This contradicts \cite[Prop.~3.3(2)]{FW}, which allows arbitrary local coefficients. Its dyadic trace step at $p=2$ uses $2\mathcal P/3\ge\lceil mD^{a/2}\rceil$, true at these scales.
+\end{proof}
+
+\section{Shifts without a reduction hypothesis}\label{local}
+
+\subsection{Fixed affine coordinates and complex approximation}
+Choose a symmetric very ample line bundle on $A$ and a nonzero section $h$. Over $h\ne0$ the vector torsor is trivial by affine vanishing. We use affine base generators and vector coordinates on each factor, with one further fixed localization described below. We recall why the archimedean part of \cite[Lemma 19.4, pp.~83--86]{FW} works here, independently of any integral model.
+
+A character in the original label coordinates, written using $C_\sigma^{-1}$, is an additive exponential in $x$ times characters on the copies of $\A(\C)$. Their exponents are linear forms of norm $O(m)$ with periods in $\tau\Z$. On a trivializing open each character is an exponential in the vector coordinate times a single-valued holomorphic function $f$ on the base open. In a smooth positive metric with $\|h\|\le1$,
+\[
+     \sup_{\|h\|\ge\eta}\log^+|f|=O(m\eta^{-c})
+\]
+for some fixed $c$. Indeed, on a finite compact refinement of trivializing charts the sections have bounded local logarithms and their differences from the chosen section have fixed pole orders. The charts depend only on the variety.
+
+For clarity we give the polynomial approximation argument. Let $\eta=R_s^{-c_0}$ with $c_0$ large. Multiply $fh^M$ by a smooth cutoff zero below $\eta$ and one above $2\eta$ in $\|h\|$. Its $\bar\partial$ has $L^2$ norm $O(\eta^{-1}(2\eta)^M\exp(O(m\eta^{-c})))$. On the complex torus the positive bundle estimate for $\bar\partial$ gives a solution of norm at most $O(M^{-1/2})$ times this bound, by wedging with a parallel volume form and applying the Bochner--Kodaira identity. Subtraction gives an algebraic section $s_M$ by projectivity. The submean inequality on balls of radius $c'/M$ where the solution is holomorphic gives
+\[
+ \sup_{\|h\|\ge4\eta}|s_M/h^M-f|
+       \ll M^g\eta^{-1}2^{-M}\exp(O(m\eta^{-c})).
+\]
+The same bound on global section norms without $2^{-M}$, enlarged by a polynomial in $M$, follows by the submean inequality applied to $s_M$.
+
+Choose $g$ additional algebraic sections with no common zero with $h$. They give a finite map to $\mathbf P^g$ by ampleness. On its standard affine chart write $t$ for their ratios to $h$ and choose regular functions $b_i$ forming a function-field basis over the base, with $h^a b_i$ global for a fixed integer $a$ in this paragraph. The trace matrix $(\operatorname{Tr}(b_i b_j))$ has nonzero determinant $\Delta(t)$ by separability. The traces $\operatorname{Tr}(b_i s_M/h^M)$ are polynomials of degree at most $M+a$ by normality and the projection formula. On the unit polydisk the preimage is compact and $\|h\|$ is bounded below. The trace bound on generic fibres and Cauchy's estimate bound their log coefficient sizes by $O(M+m\eta^{-c}+\log(2/\eta))$. Inverting the trace matrix now expresses $s_M/h^M$ with degree $O(M)$ in fixed generators including $\Delta^{-1}$. Fix all these functions before making $R$ small. The union of their poles and the removed sections is contained in a fixed divisor $E$ cut by a section of a very ample power, by homogenizing $\Delta$ and multiplying by a power of $h$. We take the complement of that divisor as our affine chart.
+
+The small-value set of a fixed nonzero section below $\eta$ has volume $O(\eta^\epsilon)$ for some $\epsilon>0$. In local Weierstrass preparation of order $u$, one variable is within $O(\eta^{1/u})$ of a root, and one integrates in the other variables. The section norms are Lipschitz. At fixed $x$ the base labels in each factor are a translate of the full torsion grid, with cells of diameter $O(1/N)$. Hence removal of the polar tubes, even enlarged by a fixed multiple of $\eta$, and of the boundary strip in the cube costs any prescribed inverse power of $R_s$ by increasing $c_0$. On a complex thickening of width $c'\eta$ of the remaining rows the generators are $\eta^{-O(1)}$, by fixed pole orders and compactness of the lifted boxes. Take the initial tubes wide enough to leave $\|h\|\ge4\eta$ there.
+
+Taking $M=\lceil mR_s^{c_1}\rceil$ with $c_1$ large, truncate the vector and additive exponentials at $M$ and round all coefficients to Gaussian dyadics with $\lceil M(\log(2m))^2\rceil$ fractional bits. The arguments are $O(m\eta^{-O(1)})$, so $M$ can dominate these bounds, $mR_s^T$, and $J\log(m/\eta)$ by an arbitrarily large factor. The Taylor tails and the section errors are then $\le 2^{-M/2}$ up to fixed factors. Rounding loses $O(M\log(2/\eta))$ bits and extraction of jets costs $O(J\log(m/\eta))$. We obtain polynomials $f_r$ with degrees, common log denominators and log coefficient sizes bounded by $mR_s^{O(1)}$, giving the desired complex accuracy off the tubes. The Gaussian dyadics use the chosen distinguished embedding. At other embeddings we only need growth bounds. The same chart bounds for polynomials of degree and log coefficient size $\mathcal P R_s^{O(1)}$ give the hypotheses of \cite[Lemma 4.2]{FW} on the corresponding conjugate tubes. This holds for a common polynomially bounded invertible tangent change with polynomially bounded inverse.
+
+\subsection{Separation and simultaneous bounds}
+Use a projective embedding in which $E$ is the hyperplane $X_0=0$. At the receiving place \cite[Thm.~0.2]{Cor} applies to $A$ and $E$ over the finite extension $F_{v_0}/\Q_p$. For a normalized torsion point $T$ off $E$ it gives
+\begin{equation}\label{sep}
+       |X_0(T)|\ge c>0,\qquad \max_i |X_i(T)|=1.
+\end{equation}
+Indeed on each maximal-coordinate chart the integral hyperplane equation computes the model distance to the hyperplane section up to bounded factors. Clearing denominators and saturating the ideal of the generic intersection changes the bound by at most a fixed uniformizer power on each of the finitely many charts. This uses all geometric torsion points.
+
+The same lower bound holds after any sufficiently small translation, uniformly in $T$. To see this, write $Z=X+Y$ on the graph of addition in three affine coordinate charts, always normalizing by a largest coordinate. The functions $X_iZ_j-X_jZ_i$ vanish on the fibre $Y=0_A$ and hence belong to the ideal generated by the coordinate differences $Y_k-Y_k(0_A)$ in this graph's affine ring. Fix polynomial expressions there. The coordinates have norm at most one, so the cross differences are bounded by a constant times the largest such difference of $Y$. Make this $<c$ and use a unit coordinate $Z_j$ together with \eqref{sep}. This proof also works in arbitrarily ramified extensions.
+
+Over each standard affine chart fix a section of the vector torsor. The difference between the sum of two sections and the section of the sum is a regular vector function on the same affine graph. Polynomial representatives give bounded errors, integral at almost every finite place. At infinity use the same bounded coordinates. In adding $N$ times, the vector errors are bounded by the largest single error at finite places and by $O(N)$ at infinity. Comparing with $[j]R$, $0\le j<N$, bounds the vector coordinate of $Y$ in a maximal-coordinate section by $O_v(\max(1,|N|_v^{-1}))$. This includes torsion lifts. Passing to the fixed chart by clearing poles therefore bounds the log norms of its generators by
+\begin{equation}\label{row}
+ c_v+C\left(\log^+|N|_v^{-1}+\lambda_{E,v}(\pi Y)\right),
+\end{equation}
+where $\pi:\A\to A$, $\lambda$ is a nonnegative projective proximity function and $c_v=0$ outside finitely many base places. For each row the weighted sum is $O(1+\log N)$, since the canonical heights of the projections are bounded by the division equation and comparison with an ample height bounds the divisor height. We set multipliers on actual poles to zero.
+
+Make $R$ small enough for \eqref{sep} to persist under $\pi\exp(xl)$ for every $|x|_p\le1$. At $v\mid v_0$ label the original row by
+\begin{equation}\label{split}
+           Y=T+\exp(xl),\qquad T\in\A[N].
+\end{equation}
+Indeed $\exp(l/N)$ is an $N$-division point of $R$, thus belongs to the local image of the algebraic grid. At this place discard rows where a torsion projection in \eqref{split} or $T_*$ lies on $E$. All remaining generators, both before and after translation, are uniformly bounded by \eqref{row}. A fixed subvariety of dimension $u$ meets any coset of $A[N]$ in $O(N^{2u})$ points. Pull back $u$ general hyperplanes through the common image by $[N]$ in a symmetric very ample embedding. The base locus is finite and the numerical class scales by $N^2$. This proves the count, also on products, and gives discarded fraction $O(N^{-2})$ at each place separately.
+
+Here are details of the common block argument of \cite[Lemmas 19.2--19.3]{FW} in this setting. Use either \eqref{grid} or the grid with marking zero. Choose $L_0=\lceil R_s^{2A_0+5}\rceil$ independent uniform translations in the torsion kernel, with fixed $A_0>40$. On each factor the event that any $g+1$ of the translated divisors meet has probability $O(L_0^{g+1}N^{-2})$. The incidence image in $A^{g+1}$ is closed of dimension at most $g+(g+1)(g-1)$, so the preceding count applies. Collisions can also be excluded. For a fixed row, factor and receiving embedding, failure of the constant bound after a random translation has probability $O(N^{-2})$ by \eqref{split}. At infinity failure of the section threshold $1/N$ has probability $O(N^{-\epsilon})$ by the sublevel estimate. Thus the probability of at least $c_0'$ failures at any specified such test is at most $(C L_0 N^{-\min(2,\epsilon)})^{c_0'}$. There are $N^{O(1)}$ tests including all $j$ and embeddings. Take $c_0'$ a sufficiently large constant and use $L_0=N^{o(1)}$. One set works simultaneously.
+
+At the remaining finite places one needs a weighted bound uniform under arbitrary translation of these blocks. For each tuple of $g+1$ shifts, clear the fixed divisor equations of $X+t_j$ in projective coordinates using a common multidegree and a generating set for each twisted ideal. Together with the equations of $A$ these have no common projective zero in $X$. Each coordinate power of a fixed degree belongs to the resulting ideal. Indeed surjectivity of the homogeneous multiplication matrix in high degree is open in the parameters and these increasing opens cover the quasi-compact complement of the incidence image. On affine parameter charts solving on a maximal minor gives certificates of bounded height since all shifts have bounded height. Evaluation at a maximal coordinate of $X$ bounds the minimum of the $g+1$ proximities by local coefficient bounds of weighted sum $O(1)$, independently of $X$. Summing over tuples and factors gives common bounds of weighted sum $R_s^{O(1)}$, exceeded at only a bounded number of indices per translate. This is the homogeneous certificate argument of \cite[p.~81]{FW}.
+
+At fixed $j$ average over translates while the unused fraction is at least $R_s^{-A_0-2}$. Some translate supplies at least $L_0 R_s^{-A_0-2}$ unused rows. Use them as a block, and eventually discard the remainder. This gives block lengths between $R_s^{A_0+2}$ and $R_s^{O(1)}$. The exceptional indices are common to all polynomial coefficients on a row.
+
+\subsection{Correction and the two sets of shifts}
+For a diagonal array of jet multipliers, suppose the entries before row evaluation are polynomials in chart generators and $x$, possibly with additional fixed-many parameters, of degree and joint log coefficient bounds $Q R_s^{O(1)}$, $Q=m$ or $\mathcal P$, including the local bounds above $v_0$. By \eqref{row} and the block argument, the one-row height (the weighted sum over all places, including infinity) and the simultaneous bounds off the exceptional indices are $Q R_s^{O(1)}$. Here $h(x)\le\log N$ and the number of generators is fixed. Apply \cite[Lemmas 5.2, 5.4]{FW} in each block to the joint array of coefficients. This gives a common right factor $C$ with $\rank(1-C)$ of fraction $O(R_s^{-A_0})$, such that the corrected coefficient array has joint size and local log norms above $v_0$ at most $Q R_s^{O(1)}$.
+
+More explicitly, for $c$ exceptional indices at most, use the matrix with rows $(1,i,\ldots,i^{c-1})$ in a block of length $s$. By interpolation choose local right matrices so the product reproduces the identity rows at the exceptional indices. Their denominators divide $(s!)^c$. Approximate the right matrices by a global matrix as in \cite[Lemma 5.4]{FW}, using inverse local maxima of the entire coefficient list as radii, enlarged at finite places by the inverse norm of a common $2^B$. The sum of the log maxima with weights is bounded by $s$ times the one-row height, so $B=Q R_s^{O(1)}$ suffices by the degree and discriminant bounds. Subtract the resulting product from the identity and tensor with the identity on one jet. The same $B$ and a factorial of the maximum block length work across all blocks. On discarded rows take the zero factor. This construction acts on row indices, so the rank cost persists at every parameter value. It allows arbitrary zeroed rows.
+
+For the original shifts take the jet of $f_r$ in the algebraic tangent frame at the original row. This means evaluation at
+\[
+        (x+\xi_0,\ Y+\exp(\xi_v),\ T_*+\exp(\xi_S)).
+\]
+Here and below jets are truncated in total degree $<J$. Invariant derivations act by fixed polynomials on the generators. Each derivative adds bounded degree and multiplies coefficient sums by at most a fixed constant times the current degree plus one. Divided jets have the additional common denominator $J!$. Thus $Q=m$ applies. Denote the corrected shifts by $L_r$. At complex places compare with the uncorrected analytic jets defined on the entire complement of the complex tubes and zero inside. The difference on retained rows factors through $1-C$ except for the exceptional tubes or deleted rows. Its rank fraction is $O(R_s^{-30})$ and its log norm is bounded by subtraction of the two bounded arrays. This proves both original estimates by the complex approximation and localization above. In particular conjugation over the distinguished copy of $F$ changes the labels linearly and keeps the same complex comparison.
+
+For the finite-place samples keep the matrix variable $B$ and vector variable $z$ and set
+\[
+ K_{z,B}(x,v,S)=(x,B(v-xz),BS),\qquad \Gamma_p=(l,I_n).
+\]
+At each $v\mid v_0$ use the torsion row of \eqref{split}. First expand the whole expression
+\begin{equation}\label{tay}
+               f_r(x',V+\exp(x'z),V_*)
+\end{equation}
+in $z$ to total degree $A_1=\lceil C_1\mathcal P\rceil$. Then take the final jet with
+\begin{equation}\label{jet}
+ x'=x+\xi_0,\qquad V=T+\exp(B(\xi_v-z\xi_0)),\qquad
+ V_*=T_*+\exp(B\xi_S).
+\end{equation}
+Keep every parameter occurrence in this jet. Denote the resulting multiplier by $D_v(z,B)$, zero on the rows discarded at $v$. At $(l,I_n)$ the two translations before truncation add to $\xi_v+xl$. This gives the original jet exactly on the retained rows.
+
+We justify the uniform error, including the possible bad reduction. For torsion lifts the bound in \eqref{row} uses zero marking, so the radius below may be fixed before choosing the multiple $R$. All generators, including inverses used on the chart, are bounded at the retained torsion lifts. If the polynomial formulas for the invariant derivations have degrees $\le c$ and fixed local coefficient bounds, their $t$-fold iterates on one generator have degree $O(1+t)$ and local coefficient norms $\le p^{O(1+t)}$ by the ultrametric inequality. Dividing by a multi-factorial costs at most $p^{t/(p-1)}$. Hence the translated generators converge and are uniformly bounded on a fixed small closed polydisk. The series agree with analytic translation near zero by differentiation. The algebraic equations of the affine chart hold throughout the disk by the identity theorem, including the inverse equations. The resulting map and group translation coincide on the disk by separatedness and analytic continuation. This gives a common radius without compactness of a ball over $\C_p$.
+
+Choose $l$ strictly inside this radius with a fixed margin, and the $\xi$-radius small enough that \eqref{jet} at the true parameters stays in the preceding bounded charts for $|x'|_p\le1$. Equivalently use the convergent series in the sum of the two small increments. Before the final jet, the tail of \eqref{tay} at $l$ costs at most $2^{-c'A_1+O(mR_s^{O(1)})}$ for a fixed $c'>0$, by the Gauss norm. Coefficient extraction on the fixed jet disk costs $O(J)$ bits. Since $mR_s^{O(1)}+J=o(\mathcal P)$, a fixed sufficiently large $C_1$ gives
+\[
+ \|D_v(l,I_n)-D_{v,*}\|_v\le 2^{-40\mathcal P},
+\]
+where $D_{v,*}$ is the uncorrected original jet, zeroed on the same discarded rows.
+
+For the global estimates apply the derivations to the whole polynomial in \eqref{tay}. The degree in remaining generators grows additively by $O(A_1+J)$, and the final tangent substitution contributes at most $2J$ parameter degree beyond the first truncation. Clearing fixed denominators costs a fixed integer to power $O(A_1+J+\deg f_r)$ in addition to the denominator of $f_r$, the factorials $A_1!J!$, and a power of $N$ of exponent $O(A_1+J+\deg f_r)$ from $x$. The logarithm of the coefficient sum grows by $O((A_1+J+\deg f_r+1)\log(2+N+A_1+J+\deg f_r))$. These are $\mathcal P R_s^{O(1)}$ bounds, also at all receiving places. Using a single total Taylor truncation prevents multiplication of degrees.
+
+Apply the common correction on the zero-marking grid to obtain $D_v(z,B)C_v$, then return to the original ordering. At the true value form
+\[
+       E_v=(L_r-D_{v,*})+D_v(l,I_n)(1-C_v).
+\]
+Both terms have rank fraction $O(R_s^{-30})$, the first by the original correction and the $O(N^{-2})$ deletion. Their local log norms are $\mathcal P R_s^{O(1)}$ by subtraction using the corrected bounds and the true-value estimate. By \cite[Lemma 5.5]{FW} lift $E_v$ once to a constant $\widehat E_v$ over $K_N$ of no greater rank, joint size $\mathcal P R_s^{O(1)}$ and error $\le2^{-40\mathcal P}$. That lemma factors through a maximum minor and approximates the factors with one common power of $p$ as denominator. Now
+\[
+ L_r-\big(D_v(l,I_n)C_v+\widehat E_v\big)
+       =D_{v,*}-D_v(l,I_n)+E_v-\widehat E_v .
+\]
+Thus the error is never amplified by the correction. Use $D_v(z,B)C_v+\widehat E_v$ as the polynomial replacement.
+
+Finally, after any complex embedding $\rho$, write the central torsion labels in the fixed period basis at $\rho|_F$. The change from the original labels includes the shear from \eqref{split} and is linear modulo $N$, common to all shifts for this place and embedding. For an integer node $j=(z,B)$ with $B$ invertible, \eqref{jet} gives the exact increment matrix
+\begin{equation}\label{increment}
+                 \tau M_{\rho,j}^{-1}=D_{\rho|_F} K_{z,B}.
+\end{equation}
+Both norms are polynomial for polynomial-size nodes, since $|\det B|\ge1$. Apply localization to the truncated polynomial \eqref{tay} on all rows outside the complex tubes. The finite-place deletions, the right correction and the constant lift cost only the stated rank fraction. Their combined log norm follows by subtracting the bounded analytic and corrected operators. In particular we do not enlarge a complex tube around the finite-place deletions. For a degree bound $D_1=m^{1+o(1)}$ after powering use nodes $0,\ldots,D_1$ in each variable except the diagonal entries of $B$, for which the interval is shifted by $n(D_1+1)$. Strict diagonal dominance gives invertibility. This completes the verification of Proposition~\ref{crit}'s shift hypotheses.
+
+\section{Simultaneous stopping and Kummer translations}
+
+We now select one comparison space for each embedding. The proof modifies the stopping construction of \cite[\S 6.3]{FW}. We use the Kummer theorem in \cite[Thm.~5.2 and (i), p.~19]{Ber}. Over the field of all torsion, translations of a division point of prime order $\ell$ of the projection of $R$ fill $A[\ell]$ for all sufficiently large $\ell$. Indeed the smallest abelian subvariety containing a multiple of that projection is $A$. We may suppose the geometric endomorphisms defined over $F$. Restriction to $K_N$, when $\ell\mid N$, therefore supplies on the reduced labels every map
+\begin{equation}\label{shear}
+             T_u(x,v,S)=(x,v+xu,S),\qquad u\in\mathbf F_\ell^n.
+\end{equation}
+For this reduction multiply the chosen $N$-division point by $N/\ell$ and use the corresponding torsion bases. We will use surjectivity separately for each $\ell$.
+
+\begin{lemma}\label{stopping}
+For each fixed $k\ge2$ there are arbitrarily large levels at the above scales, a distinguished embedding $\sigma_0$, an index $m$ subgroup $S_0\subset L/NL$ conditioned with $w_{\sigma_0}^{\otimes k}$, and rational subspaces $W_\sigma\subset\Sym^k V_\Q$ for all $\sigma:F\hookrightarrow\C$ such that
+\begin{align}
+ &\log B(W_\sigma)=o(\log D),\qquad
+ \dist(w_\sigma^{\otimes k},(W_\sigma)_\C)\le 2^{-m_*^5},\quad
+ m_*\le m\le 2m_*, \label{close}\\
+ &T_u^{\otimes k}(W_\sigma)_\C=(W_\sigma)_\C\quad (u\in\C^n).\label{stable}
+\end{align}
+Moreover $\dim W_{\sigma_0}=\max_\sigma\dim W_\sigma$ and $d_W(S')\ge D$ for every automorphic image $S'$ of $S_0$ and every rational space of dimension $<\dim W_{\sigma_0}$.
+\end{lemma}
+
+\begin{proof}
+Take $s=b[F:\Q]$, $\delta=a/100$, $\varepsilon=(\delta/4)^s/200$. For a large real $M$ set
+\[
+  M_j=M^{100^{-j}},\qquad y_j=(\log M)^{\varepsilon(4/\delta)^j}
+                         \qquad (0\le j\le s).
+\]
+At each embedding start with the symmetric invariant tensors $W_{\sigma,0}$. Define $W_{\sigma,j+1}$ by intersecting that initial space with the kernels of the integral linear forms satisfying
+\[
+   \|f\|_\infty\le 2^{y_j^2},\qquad
+   |f(w_\sigma^{\otimes k})|<2^{-M_j^{1/10}} .
+\]
+The spaces decrease. For $j\ge1$ solve a maximal independent set of equations including symmetry on a nonzero integral minor. Adjusting only the pivot coordinates gives distance at most $2^{O_b(y_{j-1}^2)-M_{j-1}^{1/10}}\le 2^{-M_j^5}$. Clearing the minor gives independent integral spanning vectors of norm $2^{O_b(y_{j-1}^2)}$. Such a bound to a fixed power also holds for a saturated basis. Indeed project to independent rows, take a Hermite basis of the projected lattice, whose index is at most the absolute determinant of the projected spanning columns, and lift by the inverse minor. This gives $\log B(W_{\sigma,j})\le y_j^\delta$ for large $M$. At $j=0$ use the orbit sums of the tensor basis. All spaces are nonzero by the fixed coordinate $\tau^k$. There is a common $j<s$ with equality at the next step for every embedding, since the total number of strict dimension drops is at most $(b-1)[F:\Q]$.
+
+Write $m_*=M_j$, $y=y_j$, $W_\sigma=W_{\sigma,j}$ and put
+\[
+   \Lambda=\prod_{y\le\ell\le2y,\ \ell\ {\rm prime}}\ell,\qquad
+   t=\lceil y^{a/4}\rceil,\qquad D=y^t .
+\]
+Uniformly in these finitely many stages $\log\Lambda\asymp y=o(\log m_*)$ and $y^\delta=o(\log D)$. Also $(\log\log m_*)^2=o(\log D)$ and $\log D=o(\log m_*)$. These give the required scale conditions.
+
+\paragraph{Conditioning at one embedding.}
+Fix $\sigma$ temporarily, write $w=\dim W_\sigma$, $h=w_\sigma^{\otimes k}$, and let $e^*$ select the all-first coordinate, so $e^*(h)=\tau^k$. Take a prime $q$ with $m=q\Lambda^w\in[m_*,2m_*]$. For each $\ell\mid\Lambda$ choose any complement $C_\ell$ of the reduction of $W_\sigma$ in $L/\ell L$. Let $S_0$ be given by membership in $C_\ell$ modulo these primes and the condition $e^*=0\bmod q$. Its index is $m$ and $p\nmid m$ for large levels.
+
+We verify that one choice of $q$ works for all complements. Fourier transform on $S_0$ leaves blocks on the frequencies with common restriction to $S_0$, each with $m$ nodes $f(h)$. Within a block, differences of distinct frequencies are
+\[
+             f-f'=(N/\Lambda)\big((j'/q)e^*+f_0\big),
+ \qquad |j'|<q\Lambda,\qquad \|f_0\|_\infty<\Lambda,
+\]
+with integral $f_0$ zero on the distinguished coordinate. This follows by testing against $\Lambda$ times the other coordinate vectors and $q\Lambda$ times the distinguished vector. For each $f_0$, at most one eligible prime allows a nonintegral $j'/q$ with
+\[
+       |j'/q+f_0(h)/\tau^k|<2^{-m_*^{1/5}},
+\]
+by separation of reduced fractions with different prime denominators. There are $m_*^{o(1)}$ choices of $f_0$ and $m_*^{1-o(1)}$ available primes by the prime number theorem. Avoid these exceptional primes. In the integral case such a violation implies that $(j'/q)e^*+f_0$ vanishes on $W_\sigma$ by equality at the stopping step, since $\Lambda<2^{y^2}$. It also vanishes modulo every $\ell\mid\Lambda$ on $C_\ell$, by the character restriction and the Chinese remainder theorem. Thus all its entries are divisible by $\Lambda$, contrary to its nonzero norm $<\Lambda$.
+
+With one node fixed, for each $f_0$ successive $j'$ give spacing $|\tau|^kN/(q\Lambda)$ or greater. Hence only $m_*^{o(1)}$ other nodes lie within $m^{-3}$. The sum of positive logarithms of inverse distances is $O(m\log m)+m_*^{1/5+o(1)}$. Lagrange interpolation, the polynomial node sizes and the row factorials give log norm and inverse log norm $O(m\log m)$ as required.
+
+\paragraph{Forcing translations.}
+Suppose \eqref{stable} fails along an infinite sequence for a fixed embedding. Some translation by a coordinate unit vector fails to preserve $W_\sigma$, since powers of these translations generate the integer translations and invariance is polynomial. Adjoin the image of a saturated basis vector to that basis. A nonzero minor of order $w+1$ has log size $O_b(1+y^\delta)$. Outside $O_b(1+y^\delta)$ primes the reduced space is moved by the same translation, which occurs in the Galois image by \eqref{shear}. At each such prime at least half the automorphisms move the space, since the stabilizer is proper. A positive fraction therefore move it at at least one quarter of all primes dividing $\Lambda$.
+
+For such an automorphism $\gamma$ choose complements independently and uniformly. Where $\gamma W_{\sigma,\ell}\ne W_{\sigma,\ell}$, the probability that $\gamma C_\ell$ meets $W_{\sigma,\ell}$ nontrivially is at least $1/\ell$. In fact project onto $\gamma W_{\sigma,\ell}$ along the random complement $\gamma C_\ell$. Modulo $I=W_{\sigma,\ell}\cap\gamma W_{\sigma,\ell}$ its restriction to $W_{\sigma,\ell}$ gives a uniform map between spaces of the same positive dimension. This follows by writing a varying complement as the graph of an arbitrary linear map from one fixed complement. Singularity has probability at least $1/\ell$, and a kernel vector modulo $I$ lifts to one by subtracting its projection in $I$. Here the action on the tensor lattice is understood. Each success contributes a factor $\ell$ to $d_{W_\sigma}(\gamma^{\otimes k}S_0)$.
+
+Partition the moved primes into $t$ groups of comparable cardinality. Each contains $\gg y/(t\log y)$ primes. The probability of a success in every group is at least
+\[
+   \big(1-\exp(-c/(t\log y))\big)^t
+       \ge (c'/(t\log y))^t\ge D^{-a/2}
+\]
+for large $y$. The index is then at least $y^t$. Averaging over complements gives one choice working for $\gg D^{-a/2}$ of the automorphisms. The identity contributes no successes. Since $[F:\Q]$ is fixed, this contradicts Proposition~\ref{crit}(1) with the same $W_\sigma$ for all these automorphisms, using $2^{-m_*^5}\le 2^{-m^4}$. Thus \eqref{stable} holds eventually at every embedding. This argument uses a separate hypothetical conditioned level at each embedding.
+
+\paragraph{Final choice.}
+Choose a maximal-dimensional $W_{\sigma_0}$ and perform the conditioning construction for this embedding. We may fix the embedding and the dimension on a subsequence. Every automorphic image of the resulting $S_0$ still has codimension $w=\dim W_{\sigma_0}$ modulo each $\ell\mid\Lambda$. Adding a space of dimension $w'<w$ leaves codimension at least $w-w'$. Hence $d_W(S')\ge\Lambda^{w-w'}\ge D$. This proves the lemma.
+\end{proof}
+
+\section{One equation and the loss of one dimension}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If the coordinates of $l$ satisfy a nonzero algebraic polynomial relation, multiplying its coefficient conjugates gives a nonzero $f\in\Q[z_1,\ldots,z_n]$ with $f(l)=0$. Put $r=\deg f\ge1$ and $k=nr\ge2$. Choose $a_0\in\Q^n$ with $f(a_0)\ne0$. Define a rational linear form $\Phi$ on $L_\Q$ by prescribing its restriction to pure powers as
+\[
+      \Phi((x,v,S)^{\otimes k})=(\det S)^r f(-S^{-1}v).
+\]
+This is a homogeneous polynomial of degree $nr$ by the adjugate formula, hence defines the stated form on symmetric tensors, extended linearly to $L_\Q$. Use the levels of Lemma~\ref{stopping}. For every $\sigma$ write
+\[
+         Z_\sigma(z)=(\tau,-U_\sigma z,U_\sigma)^{\otimes k}.
+\]
+These are translates of $w_\sigma^{\otimes k}$ under \eqref{shear} with $u=U_\sigma(b_\sigma-z)/\tau$. By \eqref{close}--\eqref{stable} they lie within $m^{O(1)}2^{-m_*^5}$ of $(W_\sigma)_\C$ for all polynomially bounded $z$. In particular
+\[
+         \Phi(Z_\sigma(a_0))=(\det U_\sigma)^r f(a_0)\ne0.
+\]
+It follows that $\Phi$ is nonzero on $W_\sigma$ for all large levels. Each $W_\sigma$ has dimension at least two by approximation to two fixed linearly independent translates (take $z=0$ and one coordinate vector). Thus
+\[
+        W'_\sigma=W_\sigma\cap\ker\Phi
+\]
+has positive dimension strictly below the maximal dimension. It has $\log B(W'_\sigma)=o(\log D)$, since one can eliminate a basis vector on which $\Phi$ is nonzero, clear the fixed denominators and saturate as in Lemma~\ref{stopping}.
+
+Consider the following polynomial tensor, using the matrix variable from \eqref{jet}:
+\begin{equation}\label{polyH}
+ H(z,B)=\big((\det B)K_{z,B}^{-1}\big)^{\otimes k}
+ \left[(1,-z,I_n)^{\otimes k}
+       -\frac{f(z)}{f(a_0)}(1,-a_0,I_n)^{\otimes k}\right].
+\end{equation}
+The inverse sends $(x,v,S)$ to $(x,B^{-1}v+xz,B^{-1}S)$ so the indicated multiple is polynomial. At $(l,I_n)$ the second term vanishes and $H=e^{\otimes k}$. By \eqref{increment} the transformed tensor \eqref{sampledir} at every node, with $\sigma=\rho|_F$, is
+\[
+        (\det B)^k \left[ Z_\sigma(z)
+                   -\frac{f(z)}{f(a_0)} Z_\sigma(a_0)\right].
+\]
+It lies exactly in $\ker\Phi$. Its distance from $(W_\sigma)_\C$ is at most $m^{O(1)}2^{-m_*^5}$. To approximate inside the intersection, take a vector in $(W_\sigma)_\C$ approximating $Z_\sigma(a_0)$ as above. Its norm is bounded and its $\Phi$-value bounded away from zero. Subtract its appropriate multiple from the approximant to the transformed tensor to cancel the latter approximant's $\Phi$-value. This increases the error by at most a fixed factor. Thus the distance to $(W'_\sigma)_\C$ is $\le 2^{-m^4}$ uniformly. The final index assertion of Lemma~\ref{stopping} holds for every relabelling, including the place-dependent shear of \eqref{split}. All four conditions \eqref{test} hold, contradicting Proposition~\ref{crit}(2). This proves the theorem.
+\end{proof}
+
+% Insert after the proof of Theorem 1 and before the current Section 6.
+% Uses the existing labels main and rank and bibliography keys BSW and Ganz.
+\section{Algebraic relations and the structural rank of abelian logarithms}
+
+Theorem~\ref{main} determines all algebraic relations among the logarithms
+of a finite tuple of points. For rational points this gives the structural
+rank equality in the rational case of \cite[Conjecture~5.2]{BSW} and identifies the analytic
+dimension with the computable generic rank of \cite[Theorem~1.1]{Ganz}.
+
+\begin{corollary}\label{tuple-relations}
+Let $A$ be an abelian variety over a number field and let
+$P=(P_1,\ldots,P_r)\in A^r(\overline{\Q})$. Put
+\[
+ B=\bigl(\overline{\Z P}^{\,\mathrm{Zar}}\bigr)^\circ\subset A^r .
+\]
+For every prime and every embedding into $\C_p$, the ideal over
+$\overline{\Q}$ of polynomial relations among the coordinates of
+$(\log_A P_1,\ldots,\log_A P_r)$ is generated by the linear forms
+vanishing on $\Lie B$ in $(\Lie A)^r$. In particular, the transcendence
+degree of these coordinates over $\overline{\Q}$ is $\dim B$.
+\end{corollary}
+
+\begin{proof}
+Choose a positive integer $a$ killing the finite group of components of
+the Zariski closure of $\Z P$. The point $aP$ generates a dense subgroup
+of $B$, since multiplication by $a$ maps the closure into $B$ and maps
+$B$ onto itself. By functoriality of the logarithm, the tuple in the
+statement is the image of $a^{-1}\log_B(aP)$ under the tangent inclusion.
+If $B=0$ this tuple is zero. Otherwise Theorem~\ref{main} applied to $B$
+shows that the coordinates of $a^{-1}\log_B(aP)$ in an algebraic basis
+of $\Lie B$ are algebraically independent. A polynomial therefore vanishes
+at the tuple exactly when its restriction to $\Lie B$ vanishes identically.
+Extending the chosen basis to a basis of $(\Lie A)^r$ proves the assertion
+about the generators of the ideal.
+\end{proof}
+
+\section{Two coefficient fields for structural rank}\label{fields}
+
+Let $M$ be a matrix over $\C_p$ and let $k$ be either $\Q$ or
+$\overline{\Q}$. Choose a $k$-basis $b_1,\ldots,b_s$ of the span of
+the entries and write $M=\sum_i b_i M_i$ with matrices over $k$.
+Its structural rank over $k$ is the rank of $\sum_i t_i M_i$ over
+$k(t_1,\ldots,t_s)$. This is the maximum rank on the smallest
+$k$-linear matrix space whose scalar extension contains $M$. Indeed,
+a linear form over $k$ kills $M$ exactly when it kills every $M_i$,
+and $k$ is infinite. For the zero matrix the rank is zero.
+
+Burungale, Skinner and Wan \cite[\S 5.1, Definition~5.1 and
+Conjecture~5.2]{BSW} take $k=\Q$ and allow algebraic points and an
+algebraic basis of differentials. Keeping both choices gives the
+following counterexample, even in a rational basis of differentials.
+
+\begin{proposition}\label{counter}
+There are two $\Z$-independent algebraic points on an abelian surface
+over $\Q$ whose logarithm matrix at every prime has rank one and
+structural rank two over $\Q$.
+\end{proposition}
+\begin{proof}
+On $E\colon y^2=x^3-25x$ the point $P:=(25/4,75/8)$ has infinite
+order by the Nagell--Lutz theorem, since its coordinates are not integral.
+The automorphism $\iota(x,y):=(-x,iy)$ satisfies $\iota^2=[-1]$
+and pulls $dx/y$ back to $i\,dx/y$. On $E^2$ take
+\[
+             (P,\iota P),\qquad(\iota P,-P).
+\]
+An integral relation would give $(a+b\iota)P=0$. Composing with
+$a-b\iota$ gives $[a^2+b^2]P=0$, so $a=b=0$.
+In the product basis, with $u:=\log_{dx/y}P$, the matrix is
+\[
+                 u\begin{pmatrix}1&i\\i&-1\end{pmatrix}.
+\]
+Here $u\ne0$ because the logarithm is injective on an open subgroup
+of finite index over the local field of definition. The second column
+is $i$ times the first. Since $u,iu$ are independent over $\Q$, the
+structural determinant over $\Q$ is $-t_1^2-t_2^2$, a nonzero polynomial.
+\end{proof}
+
+\begin{theorem}\label{hull}
+Let $P=(P_1,\ldots,P_r)$ be algebraic points of $A$ and write
+$B:=(\overline{\Z P}^{\,\mathrm{Zar}})^\circ\subset A^r$.
+Use an algebraic tangent basis to view $\Lie B$ as a space of matrices
+with $r$ columns. The rank of the logarithm matrix equals its structural
+rank over $\overline{\Q}$ and is the maximum rank on $\Lie B$.
+Its structural rank over $\Q$ is the maximum rank on
+\[
+             \sum_{\sigma\in\Gal(\overline{\Q}/\Q)}
+                         \sigma(\Lie B).
+\]
+\end{theorem}
+
+\begin{proof}
+By Corollary~\ref{tuple-relations}, the linear equations of the
+logarithm matrix over $\overline{\Q}$ are those of $\Lie B$, and a
+minor vanishes at that matrix exactly when it vanishes identically
+on $\Lie B$. This proves the first assertion. A rational linear form
+kills $\Lie B$ precisely when it kills all its conjugates. Their sum
+is defined over $\Q$, as one sees by taking the unique reduced row
+echelon basis of the sum in the space of matrix entries. Indeed the
+basis is fixed by Galois, and the conjugates are already obtained over
+a finite Galois extension. The minimal-space description of structural
+rank now proves the second assertion.
+\end{proof}
+
+Thus the equality with rational structural rank holds exactly when
+passing to the sum of the conjugate spaces does not increase the
+maximum rank. In particular it holds for a rational tuple on an
+abelian variety over $\Q$ in a rational basis.
+
+\begin{corollary}\label{structural-rank}
+Let $A/\Q$ be any abelian variety and let
+$\Gamma=\langle P_1,\ldots,P_r\rangle\subset A(\Q)$.
+In a rational tangent basis regard $\Lie B$, with $B$ as in
+Corollary~\ref{tuple-relations}, as a space of matrices with $r$ columns.
+For every prime $p$ one has
+\[
+ \dim_{\Q_p}\overline{\Gamma}^{\,p}
+ =\rank_{\Q_p}(\log_A P_1,\ldots,\log_A P_r)
+ =\max_{X\in(\Lie B)(\Q)}\rank_{\Q}X .
+\]
+This number is the structural rank of the logarithm matrix in the sense
+of \cite[Definition~5.1]{BSW}. It is independent of $p$ and computable
+from equations for the group, its operations and the given generators.
+\end{corollary}
+
+\begin{proof}
+On an open subgroup of finite index the logarithm identifies the group
+with a lattice. The closure of the intersection of $\Gamma$ with this
+subgroup corresponds to the $\Z_p$-span of its logarithms. Passing to
+finite index preserves their $\Q_p$-span, proving the first equality.
+
+The tuple is rational, so its cyclic closure and the identity component
+$B$ are defined over $\Q$. By Corollary~\ref{tuple-relations}, a minor
+vanishes at the logarithm matrix exactly when it vanishes identically
+on $\Lie B$. Since the rational points of a rational vector space are
+Zariski dense, this proves the second equality.
+
+For the structural rank, choose a $\Q$-basis of $\Lie B$ consisting of
+matrices. The coefficients of the logarithm matrix in this basis are
+algebraically independent by the preceding proof of
+Corollary~\ref{tuple-relations}. They span the same rational vector space
+as its entries, since the rational map taking coefficients to entries
+has a rational left inverse. They thus form a rational basis of the span
+of the entries. Replacing them by independent indeterminates gives exactly
+the generic matrix of $\Lie B$. The zero space gives rank zero.
+Finally \cite[Theorem~1.1(1)]{Ganz} computes the generic rank of this
+matrix space. The compactness hypothesis holds at every prime by
+properness of $A$.
+\end{proof}
+
+For a general abelian variety the generic rank can be strictly below
+Poonen's algebraic upper bound \cite[\S 1.1]{Ganz}. The next section
+computes the generic rank when $A$ is simple over $\Q$.
+
+\section{The rational rank, including division algebras}
+
+\begin{proof}[Proof of Corollary~\ref{rank}]
+Choose an open subgroup of $A(\Q_p)$ carried by the logarithm isomorphically to a lattice in its Lie algebra. It has finite index by compactness. Intersecting $\Gamma$ with it preserves the rational span of its logarithms and commutes with taking closure inside that open subgroup. The closure in the lattice is the $\Z_p$-span, since closed additive subgroups are $\Z_p$-modules and submodules of a finite free $\Z_p$-module are finitely generated and closed. This proves the first equality and the upper bound.
+
+Put $r=\min(g,\rank_\Z\Gamma)$ and suppose $r>0$. Choose $\gamma_1,\ldots,\gamma_r\in\Gamma$ independent in $A(\Q)\otimes_\Z\Q$. The division algebra $D=\End_\Q(A)\otimes_\Z\Q$ acts from the left both here and on $V=\Lie(A/\Q)$ via differentiation. Indeed every nonzero endomorphism defined over $\Q$ is an isogeny by simplicity. Write $U$ for the rational span of the chosen points and $M$ for their left $D$-span. Extract a left $D$-basis $P_1,\ldots,P_m$ of $M$ from them.
+
+The point $(P_1,\ldots,P_m)$ generates a Zariski dense subgroup of $A^m$. The geometric closure and its identity component descend to $\Q$ by Galois stability. If the identity component were proper, complete reducibility over $\Q$ would give a positive-dimensional complement \cite[Prop.~12.1]{Milne}. A rational inverse up to isogeny of the addition map followed by projection onto that complement and a nonzero coordinate projection to $A$ would, after clearing denominators, give a nonzero homomorphism $A^m\to A$ killing the identity component. The component group is finite, so this would give a nontrivial left $D$-relation among the $P_i$ modulo torsion.
+
+Choose a left $D$-linear map $F:M\to V$ maximizing $s=\dim_\Q F(U)$. If $s<r$, choose $0\ne u\in U\cap\ker F$ and $u_1,\ldots,u_s\in U$ whose images are a rational basis of $F(U)$. Extend $u$ to a left $D$-basis of $M$ and choose a left $D$-linear map $G$ with $G(u)\notin F(U)$, possible since $s<g$. In
+\[
+   (F+tG)(u_1)\wedge\cdots\wedge(F+tG)(u_s)\wedge(F+tG)(u)
+\]
+over $\Q$, the coefficient of $t$ is $F(u_1)\wedge\cdots\wedge F(u_s)\wedge G(u)\ne0$. Some central scalar $t\in\Q$ therefore increases the rank, a contradiction. So $s=r$.
+
+Write $\gamma_j=\sum_i d_{ji}P_i$ in $M$. The matrix whose $j$-th column is $\sum_i d_{ji}x_i$ for variable vectors $x_i\in V$ has an $r$-rowed minor nonzero at $x_i=F(P_i)$. In a rational basis this is a nonzero polynomial over $\Q$. Theorem~\ref{main} applied to $A^m$ shows it stays nonzero at the joint tuple $x_i=\log_A P_i$. The columns then equal $\log_A\gamma_j$ by functoriality. This proves the lower bound even when $A$ is geometrically reducible or $D$ is noncommutative. The argument takes all division-algebra bases before extending scalars to $\Q_p$.
+\end{proof}
+
+\section{Dependencies and comparison with earlier statements}
+
+\paragraph{Tensor estimates.}
+The nonclassical external inputs are \cite[Props.~3.3 and 3.4]{FW}, with the compression condition (3.4) and the height convention on p.~24. Proposition~\ref{crit} above explains the moving-space application. The trace obstruction uses \cite[Lemma 3.2]{FW}. One can take the proof in \cite[Appendix A, Remark A.1]{FW} from the two-error bound \cite[Thm.~1.1]{ATG}. In that bound the dyadic denominator exponent is $m$, the divisibility exponent is $q=\lceil mD^{a/2}\rceil$, and the target is the $U^{100}$-th power of the binary-chain identity array. The first error parameter is at most $(3/\ln 2)2^{-U^{350}}$ and the second is $m/(m+q)\le D^{-a/2}$. Their sum times $U^{101}$ tends to zero, whereas the repeated-block argument saves order $U^{60}$ on a bounded-diameter placement. This is the contradiction in that remark. The underlying operator method is developed in \cite[\S\S 5--10]{LGK}. The tensor propositions used here are the division-field versions in \cite{FW}. The comparison requires neither a conjecture on monodromy nor a structural-rank conjecture.
+
+\paragraph{Analytic and arithmetic inputs.}
+We use \cite[Lemmas 4.2, 5.2, 5.4, 5.5]{FW} for localization, approximation in a fractional ideal coset, block correction and lifting. Section~\ref{local} gives the affine and analytic estimates replacing the reduction-dependent arguments of \cite[\S 19]{FW}. The period comparison is \cite[eq.~(5.17)]{Bost}, the separation input is \cite[Thm.~0.2]{Cor} for a divisor over a finite extension, and the Kummer input is \cite[Thm.~5.2]{Ber} for a dense point over a number field. Standard facts used include the comparison of canonical and projective heights, the positive line bundle estimate on a compact complex torus, local analytic Lie theory and complete reducibility. Only the auxiliary division levels are required to be prime to $p$.
+
+\paragraph{Scope.}
+Waldschmidt \cite[Thm.~2]{W} gives a lower bound $\rank(\Gamma)g/(\rank(\Gamma)+2g)$. For the structural-rank approach see \cite[\S 5]{BSW} and \cite[Thm.~1.1 and \S 4.3]{Ganz}. The good ordinary marked logarithms in \cite[Prop.~18.1]{FW} occur with additional height and unit-root coordinates. Here the transition is on a single variety and the logarithm relation is tested by \eqref{polyH}. This proves a statement about all finite places while leaving those additional height coordinates outside the assertion.
+
+\begin{thebibliography}{10}
+\bibitem{Ber} D. Bertrand, \href{https://webusers.imj-prg.fr/~daniel.bertrand/Recherche/rpdf/Bertrand_Lum09rev.pdf}{Galois descent in Galois theories}, revised 2010, \S 5.1.
+\bibitem{Bost} J.-B. Bost, \href{https://webusers.imj-prg.fr/~marco.maculan/java/2016/files/BostDGroups.pdf}{Algebraization, transcendence, and $D$-group schemes}, \S 5.3.3.
+\bibitem{BSW} A. Burungale, C. Skinner and X. Wan, \href{https://arxiv.org/abs/2603.20886}{arXiv:2603.20886}, \S 5.
+\bibitem{Cor} C. Corpet, \href{https://arxiv.org/abs/1309.7237}{Torsion subschemes and the Tate--Voloch conjecture over $p$-adic fields}, arXiv:1309.7237v1.
+\bibitem{FW} Y. Fan and X. Wan, \href{https://hexagonmath.org/pdf/2612.01654v1}{Nondegeneracy of Schneider's cyclotomic height at primes of good ordinary reduction}, Hexagon 2612.01654v1, 13 December 2026.
+\bibitem{Ganz} D. Ganz, \href{https://hexagonmath.org/pdf/2612.01545v1}{Computing bounds for $p$-adic closures of rational points}, Hexagon 2612.01545v1, 12 December 2026.
+\bibitem{Milne} J. S. Milne, \href{https://www.jmilne.org/math/articles/1986b.pdf}{Abelian varieties}, in \emph{Arithmetic Geometry}, 1986, \S\S 8, 12.
+\bibitem{ATG} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Arithmetic tensor geometry}, December 2026, revision \texttt{0a7d702ba75d}.
+\bibitem{LGK} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf}{The conjectures of Leopoldt and Gross--Kuz'min}, December 2026, revision \texttt{0a7d702ba75d}.
+\bibitem{W} M. Waldschmidt, \href{https://arxiv.org/abs/1012.4823}{On the $p$-adic closure of a subgroup of rational points on an Abelian variety}, arXiv:1012.4823v1, 2010.
+\end{thebibliography}
+\end{document}
+
+
+
+

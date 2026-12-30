@@ -1,0 +1,6 @@
+import N24ScaledPair
+import N24WindowScale
+import N23MarkedQuotient
+import N23Differential
+#print axioms Q484.JointCrystal.curveKummer_pair_scaled
+#print axioms Q484.JointCrystal.curve_window_pair_scale

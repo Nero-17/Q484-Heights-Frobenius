@@ -1,0 +1,70 @@
+import EarlyN5CoordinateLoss47
+import Q484.Smooth.FlattenDigits
+
+namespace Q484.Compression
+open scoped Matrix.Norms.L2Operator
+set_option maxHeartbeats 8000000
+set_option maxRecDepth 8192
+
+theorem earlyN5StationCorner64 (m k N b s l n : ℕ)
+    (index : Fin l → Fin (b*s)) (z : Fin l → Bool)
+    {O H F L : Type} [Fintype O] [DecidableEq O] [Fintype H] [DecidableEq H]
+    (encode : Fin (b*s) × Bool → ((Fin k → ℤ) ⊕ Finset (Fin k)) → L)
+    (d : Fin (b*s) × Bool → ℕ → Fin k → ℤ)
+    (digitsOf : Fin (b*s) × Bool → ℤ → List L)
+    (f : (Fin k → Fin N) ↪ F) (out : Matrix O F ℂ) (input : Matrix F H ℂ)
+    (B : ℝ) (hb : 0 ≤ B)
+    (letter : Bool → L → Matrix (Fin k → Fin N) (Fin k → Fin N) ℂ)
+    (correction : Bool → Fin l → Matrix (Fin k → Fin N) (Fin k → Fin N) ℂ) :
+    let t := fun j : Fin l => (index j, z j)
+    let r := fun j : Fin l => ((finProdFinEquiv (m := b) (n := s)).symm (t j).1).2.val
+    let p := List.ofFn (fun j : Fin l => j.rev)
+    let paths := fun (w : Fin l → ℕ → List L) (side : Bool)
+        (choice : Fin p.length → Option (↥(Finset.range (2*n+1)))) =>
+      (List.ofFn (fun j =>
+        (choice j).elim (1 : ℂ) (fun a => Q484.Smooth.bitWeight Q484.Smooth.centeredLength n a.val
+          (Q484.Smooth.cosineMass n) (z (p.get j))) •
+        (choice j).elim (correction side (p.get j)) (fun a =>
+          ((w (p.get j) a.val).map (letter side)).prod))).prod
+    let sampled := fun (j : Fin l) (a : ℕ) =>
+      digitsOf (t j) ((2 : ℤ)^(r j) * Q484.Smooth.kernelFreq n a)
+    let encoded := fun (j : Fin l) (a : ℕ) =>
+      (Q484.Smooth.digitLetters m (d (t j) a)).map (encode (t j))
+    let weight := fun (i : Fin l) (a : ℕ) =>
+      Q484.Smooth.bitWeight Q484.Smooth.centeredLength n a (Q484.Smooth.cosineMass n) (z i)
+    let block := fun (side : Bool) (i : Fin l) =>
+      correction side i + ∑ a ∈ Finset.range (2*n+1),
+        weight i a • ((sampled i a).map (letter side)).prod
+    let total := fun side => (p.map (block side)).prod
+    let A : Matrix (O ⊕ H) F ℂ :=
+      Matrix.of (fun i x => Sum.elim (fun y => out y x) (fun _ => 0) i)
+    let D : Matrix F (O ⊕ H) ℂ :=
+      Matrix.of (fun x j => Sum.elim (fun _ => 0) (fun y => input x y) j)
+    (∀ side choice, paths sampled side choice = paths encoded side choice) →
+    (∀ side, total side = ∑ choice, paths encoded side choice) →
+    (∀ i x, ‖A i x‖ ≤ B) → (∀ x j, ‖D x j‖ ≤ B) →
+    (∀ side y z, (A.submatrix id f * total side * D.submatrix f id) (.inl y) (.inr z) =
+      (out.submatrix id f * total side * input.submatrix f id) y z) →
+    Real.sqrt (∑ e : O × H,
+      ‖(out.submatrix id f * total false * input.submatrix f id) e.1 e.2 -
+        (out.submatrix id f * total true * input.submatrix f id) e.1 e.2‖ ^ 2) ≤
+      Real.sqrt ((Fintype.card O : ℝ) * Fintype.card H) *
+        ((((Fintype.card O : ℝ) + Fintype.card H) * (N : ℝ)^k * B^2) *
+          ∑ j, ‖paths encoded false j - paths encoded true j‖) := by
+  classical
+  intro t r p paths sampled encoded weight block total A D hpath hprod ha hd hentry
+  have h := earlyN5CoordinateLoss47 (n := n) f A D B hb ha hd
+    (fun e : O × H => Sum.inl e.1) (fun e : O × H => Sum.inr e.2) r z
+    (fun i => digitsOf (t i)) letter correction
+  change Real.sqrt (∑ e : O × H,
+    ‖(A.submatrix id f * (∑ j, paths sampled false j) * D.submatrix f id) (.inl e.1) (.inr e.2) -
+      (A.submatrix id f * (∑ j, paths sampled true j) * D.submatrix f id) (.inl e.1) (.inr e.2)‖ ^ 2) ≤
+    Real.sqrt (Fintype.card (O × H)) * (((Fintype.card (O ⊕ H) : ℝ) * (N : ℝ)^k * B^2) *
+      ∑ j, ‖paths sampled false j - paths sampled true j‖) at h
+  have heq : paths sampled = paths encoded := by
+    funext side choice
+    exact hpath side choice
+  rw [heq, ← hprod false, ← hprod true] at h
+  simpa only [hentry, Fintype.card_prod, Fintype.card_sum, Nat.cast_mul, Nat.cast_add] using h
+
+end Q484.Compression
